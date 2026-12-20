@@ -13,23 +13,22 @@
 		"prepare": "node -e \"if (!process.env.CI) require('child_process').execSync('lefthook install', { stdio: 'inherit' })\""
 	},
 	"dependencies": {
-		"@astrojs/mdx": "^8.0.1",
-		"@astrojs/react": "^6.0.4",
-		"@astrojs/sitemap": "^3.7.3",
-		"@fontsource/poppins": "^5.3.0",
-		"@nanostores/react": "^2.0.1",
-		"@tabler/icons-react": "^3.46.0",
-		"@tailwindcss/vite": "^4.3.3",
-		"@types/react": "^19.2.18",
-		"@types/react-dom": "^19.2.5",
-		"astro": "^7.2.5",
-		"lefthook": "^2.1.10",
-		"nanostores": "^1.5.2",
-		"react": "^19.2.8",
-		"react-dom": "^19.2.8",
-		"tailwindcss": "^4.3.3"
+		"@astrojs/preact": "^6.1.7",
+		"@astrojs/sitemap": "^3.7.8",
+		"@fontsource/poppins": "^5.3.1",
+		"@nanostores/preact": "^1.1.1",
+		"@tabler/icons-preact": "^3.60.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"astro": "^7.5.2",
+		"nanostores": "^1.5.5",
+		"preact": "^11.3.0",
+		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.14"
+		"@biomejs/biome": "2.6.11",
+		"lefthook": "^2.3.3"
+	},
+	"overrides": {
+		"css-what": "^8.1.0"
 	}
 }

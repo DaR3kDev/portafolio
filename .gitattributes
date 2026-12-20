@@ -1,0 +1,8 @@
+# Saltos de línea LF en todos los sistemas: Biome exige "lf" (biome.json),
+# y así no aparecen errores de formato falsos en Windows.
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,14 +1,23 @@
 // @ts-check
 
 import path from "node:path"
-import mdx from "@astrojs/mdx"
-import react from "@astrojs/react"
+import preact from "@astrojs/preact"
 import sitemap from "@astrojs/sitemap"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 
 export default defineConfig({
 	site: "https://portafolio-opal-beta-55.vercel.app/",
+
+	// Content-Security-Policy con hashes: solo corren los scripts y estilos que genera el build
+	security: {
+		csp: true,
+	},
+
+	// Sin bloques de código en el contenido: el resaltado (Shiki) solo añadiría estilos en línea que la CSP bloquea
+	markdown: {
+		syntaxHighlight: false,
+	},
 
 	vite: {
 		plugins: [tailwindcss()],
@@ -19,15 +28,5 @@ export default defineConfig({
 		},
 	},
 
-	integrations: [
-		sitemap(),
-		react(),
-		mdx({
-			syntaxHighlight: "shiki",
-			shikiConfig: { theme: "dracula" },
-			remarkRehype: { footnoteLabel: "Footnotes" },
-			gfm: true,
-			optimize: true,
-		}),
-	],
+	integrations: [sitemap(), preact({ compat: true })],
 })
