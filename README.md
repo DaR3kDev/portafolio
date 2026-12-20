@@ -115,14 +115,24 @@ La capa de páginas se llama `_pages` porque Astro reserva `src/pages` para las 
 - **pre-commit:** Biome corrige los archivos modificados y los vuelve a agregar al commit.
 - **pre-push:** Biome revisa los cambios sin modificarlos y bloquea el push si hay errores.
 
+**Flujo de ramas:**
+
+```text
+rama de trabajo ──PR──▶ developer ──PR──▶ main
+                         │                 │
+                    vista previa       producción
+```
+
+Crea las ramas de trabajo desde `developer` (por ejemplo `feat/...`, `fix/...`, `ci/...`) y abre el PR contra `developer`. Cuando la vista previa se vea bien, abre un PR de `developer` a `main`.
+
 **GitHub Actions:**
 
-- **`ci.yml`:** en cada pull request y en cada push a `main`, instala con el lockfile congelado, corre `biome ci` y compila.
-- **`deploy.yml`:** despliega a Vercel solo cuando el CI pasa en `main`. También se puede lanzar a mano desde la pestaña Actions.
+- **`ci.yml`:** en cada pull request y en cada push a `developer` o `main`, instala con el lockfile congelado, corre `biome ci` y compila.
+- **`deploy.yml`:** cuando el CI pasa, despliega a Vercel: `developer` como vista previa y `main` en producción. También se puede lanzar a mano desde la pestaña Actions.
 
 El despliegue necesita estos secretos en el repositorio: `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`.
 
-**Dependabot:** revisa las dependencias los lunes y las GitHub Actions una vez al mes. Agrupa los paquetes relacionados (Astro, Preact, Tailwind) para abrir menos pull requests.
+**Dependabot:** revisa las dependencias los lunes y las GitHub Actions una vez al mes, y abre sus PR contra `developer`. Agrupa los paquetes relacionados (Astro, Preact, Tailwind) para abrir menos pull requests.
 
 ## Seguridad
 

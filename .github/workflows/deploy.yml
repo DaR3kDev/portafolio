@@ -1,40 +1,59 @@
 name: Deploy to Vercel
 
+# Despliega solo cuando el CI terminó bien:
+# - main      -> producción
+# - developer -> vista previa (URL de Vercel para revisar antes de pasar a main)
 on:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, developer]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   deploy:
+    name: ${{ (github.event.workflow_run.head_branch || github.ref_name) == 'main' && 'Producción' || 'Vista previa' }}
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Nunca dos despliegues a la vez en el mismo ambiente
+    concurrency:
+      group: deploy-${{ github.event.workflow_run.head_branch || github.ref_name }}
+      cancel-in-progress: false
+
+    env:
+      IS_PRODUCTION: ${{ (github.event.workflow_run.head_branch || github.ref_name) == 'main' }}
+
+    environment:
+      name: ${{ (github.event.workflow_run.head_branch || github.ref_name) == 'main' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.url }}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # El mismo commit que pasó el CI
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version-file: .bun-version
 
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Check code
-        run: bunx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true --colors=off .
-
-      - name: Build project
-        run: bun run build
-
-      - name: Install Vercel CLI
-        run: bun add --global vercel
-
-      - name: Deploy to Vercel
-        run: vercel deploy --prod --yes --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy
+        id: deploy
+        run: |
+          if [ "$IS_PRODUCTION" = "true" ]; then
+            url=$(bunx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN")
+          else
+            url=$(bunx vercel@latest deploy --yes --token="$VERCEL_TOKEN")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
         env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

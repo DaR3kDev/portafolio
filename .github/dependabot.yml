@@ -1,14 +1,50 @@
 version: 2
 
 updates:
-  - package-ecosystem: npm
+  # "bun" (no "npm") para que Dependabot actualice también bun.lock
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
+      day: monday
+      time: "08:00"
+      timezone: America/Bogota
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    # Paquetes que se actualizan juntos llegan en un solo PR
+    groups:
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+      preact:
+        patterns:
+          - "preact"
+          - "@preact/*"
+          - "nanostores"
+          - "@nanostores/*"
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+      # El resto de actualizaciones menores y parches, en un solo PR semanal.
+      # Las versiones mayores siguen llegando por separado para revisarlas con calma.
+      otras:
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+      timezone: America/Bogota
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns:
+          - "*"
