@@ -1,0 +1,42 @@
+---
+import { IconMoon, IconSun } from "@tabler/icons-preact"
+import { getLangFromUrl } from "~/shared/i18n"
+
+const lang = getLangFromUrl(Astro.url)
+const label = lang === "es" ? "Cambiar tema" : "Toggle theme"
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label={label}
+  class="relative flex h-10 w-10 items-center justify-center rounded-xl border-[0.5px] border-separator bg-bg text-label transition hover:bg-fill-2"
+>
+  <!-- Icono Sol -->
+  <IconSun className="absolute hidden h-5 w-5 dark:block" stroke={1.75} />
+
+  <!-- Icono Luna -->
+  <IconMoon className="absolute block h-5 w-5 dark:hidden" stroke={1.75} />
+</button>
+
+<script>
+  const toggle = document.querySelector('#theme-toggle')
+  const root = document.documentElement
+
+  const setTheme = (theme: string) => {
+    root.setAttribute('data-theme', theme)
+    localStorage.theme = theme
+  }
+
+  const switchTheme = () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark')
+  }
+
+  toggle?.addEventListener('click', () => {
+    if ('startViewTransition' in document) {
+      document.startViewTransition(switchTheme)
+    } else {
+      switchTheme()
+    }
+  })
+</script>

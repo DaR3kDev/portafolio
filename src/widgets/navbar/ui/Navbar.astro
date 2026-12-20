@@ -2,10 +2,10 @@
 import { Image } from "astro:assets"
 import { IconMenu2, IconX } from "@tabler/icons-preact"
 
-import Logo from "~/assets/image/logo.webp"
-import { getLangFromUrl, getTranslatedPath, getTranslations } from "~/shared/i18n/utils"
-import ToggleDarkMode from "~/widgets/toggle/ui/ToggleDarkMode.astro"
-import ToggleLenguajes from "~/widgets/toggle/ui/ToggleLenguajes.astro"
+import { SwitchLanguage } from "~/features/switch-language"
+import { ToggleTheme } from "~/features/toggle-theme"
+import Logo from "~/shared/assets/image/logo.webp"
+import { getLangFromUrl, getTranslatedPath, getTranslations } from "~/shared/i18n"
 
 const lang = getLangFromUrl(Astro.url)
 const t = getTranslations(lang)
@@ -17,42 +17,57 @@ const navbarItems = [
 	{ name: t("nav.projects"), href: "#projects" },
 	{ name: t("nav.education"), href: "#education" },
 	{ name: t("nav.about"), href: "#about" },
-	{ name: t("nav.contact"), href: "mailto:kevinvilleperez@gmail.com" },
+	{ name: t("nav.contact"), href: "#contact" },
 ]
+
+const menuLabel = lang === "es" ? "Abrir menú" : "Open menu"
 ---
 
 <nav
   id="navbar"
-  class="fixed top-0 left-0 z-50 w-full border-b border-black/10 bg-white/80 backdrop-blur-md transition-all duration-300 dark:border-white/10 dark:bg-neutral-950/80"
+  aria-label={lang === "es" ? "Principal" : "Main"}
+  class="fixed top-0 left-0 z-50 w-full border-b-[0.5px] border-separator bg-bg/75 backdrop-blur-xl backdrop-saturate-150 transition-shadow duration-300"
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <!-- Logo -->
-      <div class="shrink-0">
-        <Image src={Logo} alt="Logo" class="h-10 w-10 rounded-full object-cover" />
-      </div>
+      <a href={translatePath("#hero")} class="shrink-0 rounded-full" aria-label="Kevin Villegas">
+        <Image
+          src={Logo}
+          alt=""
+          class="h-10 w-10 rounded-full object-cover"
+          widths={[40, 80]}
+          sizes="40px"
+          loading="eager"
+        />
+      </a>
 
       <!-- Desktop Menu -->
-      <div class="hidden flex-1 justify-center gap-8 md:flex">
+      <ul class="hidden flex-1 justify-center gap-1 md:flex lg:gap-3">
         {navbarItems.map((item) => (
-          <a
-            href={translatePath(item.href)}
-            class="nav-link text-sm font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
-          >
-            {item.name}
-          </a>
+          <li>
+            <a
+              href={translatePath(item.href)}
+              class="nav-link inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-label-2 transition-colors duration-300 hover:text-label"
+            >
+              {item.name}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <!-- Controls -->
-      <div class="flex items-center gap-3">
-        <ToggleLenguajes />
-        <ToggleDarkMode />
+      <div class="flex items-center gap-2">
+        <SwitchLanguage />
+        <ToggleTheme />
 
         <button
           id="menu-btn"
-          class="text-gray-700 transition hover:text-black dark:text-gray-300 dark:hover:text-white md:hidden"
-          aria-label="Toggle Menu"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center rounded-xl text-label-2 transition hover:bg-fill-2 hover:text-label md:hidden"
+          aria-label={menuLabel}
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <IconMenu2 id="icon-open" className="h-6 w-6" />
           <IconX id="icon-close" className="hidden h-6 w-6" />
@@ -64,83 +79,78 @@ const navbarItems = [
   <!-- Mobile Menu -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-black/10 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/95 md:hidden"
+    class="hidden border-t-[0.5px] border-separator bg-bg/95 backdrop-blur-xl md:hidden"
   >
-    <div class="flex flex-col gap-6 px-6 py-6 text-center">
+    <ul class="flex flex-col px-6 py-3 text-center">
       {navbarItems.map((item) => (
-        <a
-          href={translatePath(item.href)}
-          class="mobile-link nav-link text-base font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
-        >
-          {item.name}
-        </a>
+        <li>
+          <a
+            href={translatePath(item.href)}
+            class="mobile-link nav-link flex min-h-12 items-center justify-center text-base font-medium text-label-2 transition-colors duration-300 hover:text-label"
+          >
+            {item.name}
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </nav>
 
-<script is:inline>
+<script>
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   const iconOpen = document.getElementById("icon-open");
   const iconClose = document.getElementById("icon-close");
 
-  menuBtn?.addEventListener("click", () => {
-    mobileMenu?.classList.toggle("hidden");
-    iconOpen?.classList.toggle("hidden");
-    iconClose?.classList.toggle("hidden");
-  });
+  const setMenu = (open: boolean) => {
+    mobileMenu?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+  };
+
+  menuBtn?.addEventListener("click", () =>
+    setMenu(mobileMenu?.classList.contains("hidden") ?? false),
+  );
 
   document.querySelectorAll(".mobile-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu?.classList.add("hidden");
-      iconOpen?.classList.remove("hidden");
-      iconClose?.classList.add("hidden");
-    });
+    link.addEventListener("click", () => setMenu(false));
   });
 
   const navbar = document.getElementById("navbar");
 
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 40) {
-      navbar?.classList.add("shadow-md");
-    } else {
-      navbar?.classList.remove("shadow-md");
-    }
-  });
+  window.addEventListener(
+    "scroll",
+    () => navbar?.classList.toggle("shadow-soft", window.scrollY > 40),
+    { passive: true },
+  );
 
-  const sections = document.querySelectorAll("section");
+  const sections = document.querySelectorAll<HTMLElement>("main section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
 
   function updateActiveLink() {
     let current = "";
 
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-
-      if (window.scrollY >= sectionTop - 200 && window.scrollY < sectionTop + sectionHeight - 200) {
+      const top = section.offsetTop;
+      if (window.scrollY >= top - 200 && window.scrollY < top + section.clientHeight - 200) {
         current = section.id;
       }
     });
 
-    navLinks.forEach((link) => {
-      link.classList.remove(
-        "text-black",
-        "text-white",
-        "dark:text-white",
-        "dark:text-gray-300",
-        "text-gray-700",
-      );
+    // Al final de la página, la última sección (contacto) no llega arriba: márcala igual
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && sections.length) current = sections[sections.length - 1].id;
 
-      if (link.getAttribute("href")?.includes("#" + current)) {
-        link.classList.add("text-black", "dark:text-white");
-      } else {
-        link.classList.add("text-gray-700", "dark:text-gray-300");
-      }
+    navLinks.forEach((link) => {
+      const active = !!current && !!link.getAttribute("href")?.endsWith("#" + current);
+      link.classList.toggle("text-label!", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 
-  window.addEventListener("scroll", updateActiveLink);
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
   updateActiveLink();
 </script>

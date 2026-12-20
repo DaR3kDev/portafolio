@@ -1,0 +1,15 @@
+// Configuración de Zed solo para este proyecto: formatea con Biome (igual que el CI), no con Prettier
+{
+	"formatter": {
+		"external": {
+			"command": "./node_modules/.bin/biome",
+			"arguments": ["format", "--stdin-file-path", "{buffer_path}"]
+		}
+	},
+	"languages": {
+		// Biome no formatea Markdown en este proyecto: rompería el frontmatter YAML
+		"Markdown": {
+			"format_on_save": "off"
+		}
+	}
+}

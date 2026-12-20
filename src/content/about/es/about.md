@@ -1,0 +1,53 @@
+---
+title: 'Sobre mí'
+languagesLabel: 'Idiomas'
+languages: 'Español nativo · Inglés A2'
+location: 'Cartago, Valle del Cauca, Colombia'
+locationLabel: 'Ubicación'
+skillsTitle: 'Habilidades'
+description1: 'Soy desarrollador de software y trabajo sobre todo con .NET y C#: construyo APIs, aplicaciones web y servicios backend pensados para mantenerse en el tiempo. Para las interfaces uso React y TypeScript, y las conecto con esos servicios.'
+
+description2: 'Me gusta partir de una necesidad concreta y resolverla de la forma más sencilla posible, dejando espacio para que crezca. He trabajado con bases de datos SQL y NoSQL, integración de servicios, control de versiones, Docker y automatización del flujo de desarrollo. Intento que el código quede limpio y que sea fácil de cambiar después.'
+skills:
+  - group: 'Backend'
+    items:
+      - 'C#'
+      - '.NET'
+      - 'ASP.NET Core'
+      - 'NestJS'
+      - 'APIs REST'
+      - 'GraphQL'
+      - 'SignalR'
+      - 'WCF'
+      - 'Windows Services'
+  - group: 'Frontend'
+    items:
+      - 'React'
+      - 'TypeScript'
+      - 'Astro'
+      - 'Blazor'
+      - 'Vue'
+      - 'Tailwind CSS'
+      - 'Bootstrap'
+  - group: 'Bases de datos y ORM'
+    items:
+      - 'SQL Server'
+      - 'PostgreSQL'
+      - 'MySQL'
+      - 'MongoDB'
+      - 'Redis'
+      - 'Cosmos DB'
+      - 'Entity Framework'
+      - 'Dapper'
+      - 'Prisma'
+  - group: 'Testing'
+    items:
+      - 'xUnit'
+      - 'Jest'
+  - group: 'Herramientas y nube'
+    items:
+      - 'Git'
+      - 'GitHub'
+      - 'Docker'
+      - 'AWS (aprendiendo)'
+---

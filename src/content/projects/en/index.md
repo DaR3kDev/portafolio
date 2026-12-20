@@ -4,7 +4,7 @@ subtitle: "Some of the projects I've worked on."
 viewProject: 'View project'
 projects:
   - title: 'Rustlings Web'
-    description: "Interactive web platform for learning Rust through hands-on exercises inspired by the official book 'The Rust Programming Language'."
+    description: "Web platform for learning Rust with hands-on exercises based on the official book 'The Rust Programming Language'."
     techs:
       - 'Astro'
       - 'Tailwind CSS'
@@ -14,7 +14,7 @@ projects:
     img: '/img/rustlings-web.webp'
 
   - title: 'Info Venezuela Ayuda Venezuela'
-    description: 'Web platform created to centralize essential information during the June 24, 2026 earthquake in Venezuela.'
+    description: 'A site that gathers aid information after the June 24, 2026 earthquake in Venezuela: collection centers, shelters, emergency numbers, and other community resources.'
     techs:
       - 'Astro'
       - 'Tailwind CSS'

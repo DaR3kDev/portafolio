@@ -75,7 +75,7 @@ Todo el texto vive en `src/content/`, con una carpeta por idioma (`es/` y `en/`)
 | ------------- | --------------------------------------------------------------------------------------- |
 | `blog/`       | Nombre, cargo y presentación del inicio                                                 |
 | `experience/` | Trabajos. En los logros, `**texto**` se muestra en negrita                              |
-| `aboutme/`    | Sobre mí, ubicación, idiomas y habilidades por grupo                                    |
+| `about/`      | Sobre mí, ubicación, idiomas y habilidades por grupo                                    |
 | `projects/`   | Proyectos. Las capturas van en `public/img/` (1280 px de ancho, en WebP)                |
 | `education/`  | Diplomas. Las imágenes van en `src/shared/assets/education/` y los PDF en `public/pdf/` |
 | `footer/`     | Enlaces del pie de página                                                               |
@@ -84,7 +84,7 @@ Todo el texto vive en `src/content/`, con una carpeta por idioma (`es/` y `en/`)
 Otros archivos útiles:
 
 - **CV:** `public/pdf/cv/CVKevin.pdf` (español) y `public/pdf/cv/CVKevin-English.pdf` (inglés).
-- **Logos de habilidades:** descárgalos de [svgl.app](https://svgl.app) a `public/img/skills/` y regístralos en `src/_pages/home/config/skillLogos.ts` con el mismo nombre que usas en `aboutme/`. Las habilidades sin logo muestran un ícono genérico.
+- **Logos de habilidades:** descárgalos de [svgl.app](https://svgl.app) a `public/img/skills/` y regístralos en `src/_pages/home/config/skillLogos.ts` con el mismo nombre que usas en `about/`. Las habilidades sin logo muestran un ícono genérico.
 - **Textos de interfaz** (botones, paginación, etiquetas): `src/_pages/home/config/labels.ts`.
 - **Datos clave del inicio:** se calculan solos a partir de la experiencia, las habilidades y los diplomas.
 

@@ -1,0 +1,36 @@
+---
+import { homeLabels } from "~/_pages/home/config/labels"
+import { getPageData } from "~/shared/api/content"
+import { getLangFromUrl } from "~/shared/i18n"
+import AboutSection from "./AboutSection.astro"
+import ContactSection from "./ContactSection.astro"
+import EducationSection from "./EducationSection.astro"
+import ExperienceSection from "./ExperienceSection.astro"
+import HeroSection from "./HeroSection.astro"
+import HighlightsStrip from "./HighlightsStrip.astro"
+import ProjectsSection from "./ProjectsSection"
+import SkillsSection from "./SkillsSection.astro"
+
+const data = await getPageData(Astro.url, "projects")
+const labels = homeLabels[getLangFromUrl(Astro.url)]
+
+// Las plantillas y borradores (draft: true) no llegan al navegador
+const projects = data.projects.filter((p) => !p.draft)
+---
+
+<HeroSection />
+<HighlightsStrip />
+<ExperienceSection />
+<SkillsSection />
+<ProjectsSection
+  title={data.title}
+  subtitle={data.subtitle}
+  viewProject={data.viewProject}
+  projects={projects}
+  allLabel={labels.allProjects}
+  paginationLabels={labels.pagination}
+  client:visible
+/>
+<EducationSection />
+<AboutSection />
+<ContactSection />
