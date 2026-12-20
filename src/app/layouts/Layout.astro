@@ -1,0 +1,112 @@
+---
+import "~/app/styles/global.css"
+import { getLangFromUrl } from "~/shared/i18n"
+import { Background } from "~/widgets/background"
+import { Footer } from "~/widgets/footer"
+import { Navbar } from "~/widgets/navbar"
+
+interface Props {
+	title?: string
+	description?: string
+	image?: string
+	noindex?: boolean
+}
+
+const {
+	title = "Kevin Andrés Villegas Pérez | Desarrollador de Software",
+	description = "Portafolio profesional de Kevin Andrés Villegas Pérez, desarrollador de software especializado en C#, .NET, React, TypeScript y desarrollo de aplicaciones web.",
+	image = "/og-image.png",
+	noindex = false,
+} = Astro.props
+
+const lang = getLangFromUrl(Astro.url)
+
+const siteUrl = Astro.site ?? new URL("https://portafolio-opal-beta-55.vercel.app/")
+const canonicalURL = new URL(Astro.url.pathname, siteUrl)
+
+const absoluteImageURL = new URL(image, siteUrl).toString()
+
+const robots = noindex
+	? "noindex, nofollow"
+	: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content={description} />
+
+    <meta name="robots" content={robots} />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="canonical" href={canonicalURL} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+
+    <title>{title}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={absoluteImageURL} />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:site_name" content="Kevin Andrés Villegas Pérez" />
+    <meta property="og:locale" content={lang === "es" ? "es_CO" : "en_US"} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImageURL} />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+
+    <!-- Aplica el tema antes de pintar para evitar el parpadeo -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Kevin Andrés Villegas Pérez",
+        url: siteUrl.toString(),
+        jobTitle: "Software Developer",
+        description,
+        sameAs: [
+          "https://github.com/DaR3kDev",
+          "https://www.linkedin.com/in/kevin-villegas-666bb61ab/",
+        ],
+      })}
+    />
+  </head>
+
+  <body class="font-family-poppins relative flex min-h-screen flex-col overflow-x-hidden bg-bg text-gray-800 transition-colors dark:text-gray-300">
+    <Background />
+
+    <Navbar />
+
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8 lg:pt-32 lg:pb-24">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content"
+import { defineCollection } from "astro:content"
 import { glob } from "astro/loaders"
+import { z } from "astro/zod"
 
 const createLoader = (path: string) => glob({ pattern: "**/*.{md,mdx}", base: path })
 
@@ -13,7 +14,8 @@ const experienceItemSchema = z.object({
 	title: z.string(),
 	company: z.string(),
 	date: z.string(),
-	description: z.string(),
+	description: z.string().optional(),
+	highlights: z.array(z.string()).optional(),
 })
 
 const diplomaSchema = z.object({
@@ -31,6 +33,7 @@ const blog = defineCollection({
 	loader: createLoader("./src/content/blog"),
 	schema: z.object({
 		greeting: z.string(),
+		name: z.string(),
 		job: z.string(),
 		about: z.string(),
 		cvButton: z.string(),
@@ -54,6 +57,8 @@ const projects = defineCollection({
 				url: z.string().optional(),
 				img: z.string(),
 				featured: z.boolean().default(false),
+				/** true = borrador: no se muestra en la página */
+				draft: z.boolean().default(false),
 			}),
 		),
 	}),
@@ -68,14 +73,18 @@ const experience = defineCollection({
 	}),
 })
 
-const aboutme = defineCollection({
-	loader: createLoader("./src/content/aboutme"),
+const about = defineCollection({
+	loader: createLoader("./src/content/about"),
 	schema: z.object({
 		title: z.string(),
 		description1: z.string(),
 		description2: z.string(),
 		location: z.string(),
 		locationLabel: z.string(),
+		languages: z.string(),
+		languagesLabel: z.string(),
+		skillsTitle: z.string(),
+		skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
 	}),
 })
 
@@ -112,7 +121,7 @@ export const collections = {
 	projects,
 	experience,
 	education,
-	aboutme,
+	about,
 	footer,
 	page404,
 }

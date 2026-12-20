@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets"
+import { IconBrandGithub, IconBrandLinkedin, IconBrandWhatsapp, IconDownload, IconMail } from "@tabler/icons-preact"
+import { getPageData } from "~/shared/api/content"
+import Logo from "~/shared/assets/image/me.webp"
+import { externalLinkProps, getLangFromUrl } from "~/shared/i18n"
+
+const lang = getLangFromUrl(Astro.url)
+const data = await getPageData(Astro.url, "blog")
+
+const socialLinks = [
+	{ icon: IconBrandGithub, href: "https://github.com/DaR3kDev", label: "GitHub" },
+	{
+		icon: IconBrandLinkedin,
+		href: "https://www.linkedin.com/in/kevin-villegas-666bb61ab/",
+		label: "LinkedIn",
+	},
+	{
+		icon: IconMail,
+		href: "mailto:kevinvilleperez@gmail.com",
+		label: lang === "es" ? "Correo" : "Email",
+	},
+	{
+		icon: IconBrandWhatsapp,
+		href: "https://wa.me/573173552802",
+		label: "WhatsApp",
+	},
+]
+
+const cvPath = lang === "es" ? "/pdf/cv/CVKevin.pdf" : "/pdf/cv/CVKevin-English.pdf"
+---
+
+<section
+  id="hero"
+  class="relative flex min-h-[calc(100svh-80px)] items-center justify-center overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+>
+  <div class="mx-auto flex w-full max-w-7xl flex-col-reverse items-center justify-between gap-10 sm:gap-14 md:flex-row md:gap-20">
+    <div class="flex max-w-2xl flex-col items-center gap-6 text-center sm:gap-8 md:items-start md:gap-10 md:text-left">
+      <div class="space-y-4">
+        <h1 class="text-4xl leading-[1.1] font-semibold tracking-tight text-label sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
+          {data.greeting} <span class="block font-bold text-label">{data.name}</span>
+        </h1>
+
+        <p class="text-lg font-medium text-label sm:text-xl md:text-2xl">{data.job}</p>
+      </div>
+
+      <p class="text-base leading-relaxed text-label-2 sm:text-lg md:text-xl">{data.about}</p>
+
+      <!-- BOTONES -->
+      <div class="flex flex-col items-center gap-5 sm:flex-row sm:gap-6 md:gap-8">
+        <a
+          href={cvPath}
+          download
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-label px-6 text-sm font-medium text-bg shadow-soft transition hover:opacity-85 active:scale-[0.97] sm:text-base"
+        >
+          <IconDownload className="h-4 w-4" stroke={2} />
+          {data.cvButton}
+        </a>
+
+        <!-- Social Links -->
+        <ul class="flex flex-wrap items-center justify-center gap-1 sm:justify-start">
+          {socialLinks.map(({ icon: Icon, href, label }) => (
+            <li>
+              <a
+                href={href}
+                aria-label={label}
+                {...externalLinkProps(href)}
+                class="group relative flex h-11 w-11 items-center justify-center rounded-full text-label-2 transition hover:bg-fill-2 hover:text-label"
+              >
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6" stroke={1.75} />
+
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded-md bg-label px-2 py-1 text-xs whitespace-nowrap text-bg opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  {label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- IMAGEN -->
+    <div class="flex w-full flex-col items-center justify-center gap-6 sm:gap-8 md:w-auto">
+      <div class="relative h-36 w-36 overflow-hidden rounded-full shadow-lift ring-[0.5px] ring-separator sm:h-48 sm:w-48 md:h-56 md:w-56 lg:h-64 lg:w-64 xl:h-72 xl:w-72">
+        <Image
+          src={Logo}
+          alt={lang === "es" ? "Foto de Kevin Villegas" : "Photo of Kevin Villegas"}
+          class="h-full w-full rounded-full object-cover"
+          widths={[144, 288, 576]}
+          sizes="(min-width: 1280px) 288px, (min-width: 1024px) 256px, (min-width: 768px) 224px, (min-width: 640px) 192px, 144px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <!-- BADGE -->
+      <div class="flex items-center justify-center">
+        <span class="relative inline-flex overflow-hidden rounded-full p-px">
+          <span
+            aria-hidden="true"
+            class="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#000_0%,#999_50%,#000_100%)] dark:bg-[conic-gradient(from_90deg_at_50%_50%,#fff_0%,#777_50%,#fff_100%)]"
+          ></span>
+
+          <span class="relative inline-flex items-center justify-center gap-2 rounded-full bg-bg px-4 py-2 text-xs whitespace-nowrap text-label backdrop-blur-md sm:text-sm md:text-base">
+            <span class="h-2 w-2 rounded-full bg-status" aria-hidden="true"></span>
+            {data.availability}
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

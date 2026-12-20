@@ -1,0 +1,69 @@
+---
+import { IconCode, IconDatabase, IconLayout, IconTestPipe, IconTool } from "@tabler/icons-preact"
+import { skillLogos } from "~/_pages/home/config/skillLogos"
+import { getPageData } from "~/shared/api/content"
+
+const data = await getPageData(Astro.url, "about")
+
+// Ícono de respaldo, según el grupo, para habilidades sin logo de marca en svgl
+const groupIcons = [IconCode, IconLayout, IconDatabase, IconTestPipe, IconTool]
+const logoFor = (item: string) => skillLogos[item.replace(/\s*\(.*\)$/, "")]
+---
+
+<section id="skills" class="px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+  <div class="mx-auto max-w-3xl text-center">
+    <h2 class="text-balance text-3xl font-semibold tracking-[-0.03em] text-label sm:text-4xl md:text-5xl">
+      {data.skillsTitle}
+    </h2>
+  </div>
+
+  <div class="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5">
+    {data.skills.map((skill, groupIndex) => (
+      <section
+        aria-labelledby={`skill-${skill.group}`}
+        class="rounded-[22px] bg-cell p-6 ring-1 ring-edge sm:p-7"
+      >
+        <h3 id={`skill-${skill.group}`} class="text-[0.8125rem] font-medium text-label-3">
+          {skill.group}
+        </h3>
+        <ul class="mt-5 grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-4 gap-y-5">
+          {skill.items.map((item) => {
+            const logo = logoFor(item);
+            const Fallback = groupIcons[groupIndex] ?? IconCode;
+            return (
+              <li class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-chip shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                  {logo ? (
+                    <>
+                      <img
+                        src={logo.light}
+                        alt=""
+                        width="24"
+                        height="24"
+                        loading="lazy"
+                        class:list={["h-6 w-6 object-contain", logo.dark && "dark:hidden"]}
+                      />
+                      {logo.dark && (
+                        <img
+                          src={logo.dark}
+                          alt=""
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                          class="hidden h-6 w-6 object-contain dark:block"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <Fallback className="h-6 w-6 text-label-2" stroke={1.5} aria-hidden="true" />
+                  )}
+                </span>
+                <span class="text-sm font-medium leading-tight text-label">{item}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>

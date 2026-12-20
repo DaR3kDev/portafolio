@@ -1,0 +1,95 @@
+---
+import { IconBriefcase } from "@tabler/icons-preact"
+import { getPageData } from "~/shared/api/content"
+
+const data = await getPageData(Astro.url, "experience")
+
+interface ExperienceItem {
+	title: string
+	company: string
+	date: string
+	description?: string
+	highlights?: string[]
+}
+
+/** Divide un texto en partes normales y partes en negrita (marcadas con **texto**). */
+const withBold = (text: string) => text.split(/\*\*(.+?)\*\*/).map((part, i) => ({ text: part, bold: i % 2 === 1 }))
+---
+
+<section id="experience" class="px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+  <div class="max-w-3xl mx-auto text-center space-y-4">
+    <h2 class="text-balance text-3xl font-semibold tracking-[-0.03em] text-label sm:text-4xl md:text-5xl">
+      {data.title}
+    </h2>
+
+    <p class="text-pretty text-base leading-relaxed text-label-2 sm:text-lg">{data.description}</p>
+  </div>
+
+  <div class="relative mt-12 sm:mt-16 flex flex-col items-center gap-10 sm:gap-12">
+    <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-separator" />
+
+    <div class="flex flex-col w-full max-w-5xl space-y-10 sm:space-y-12 relative z-10">
+      {data.experience.map((item: ExperienceItem, index: number) => (
+        <div
+          class={`relative flex flex-col md:flex-row md:items-start ${
+            index % 2 === 0 ? "md:justify-start" : "md:justify-end"
+          }`}
+        >
+          <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 w-4 h-4 rounded-full bg-label ring-4 ring-bg" />
+
+          <div
+            class={`w-full md:w-[46%] rounded-[22px] bg-cell ring-1 ring-edge p-5 shadow-soft transition-[box-shadow,translate] duration-300 ease-(--expo-out) hover:-translate-y-0.5 hover:shadow-lift sm:p-7
+                ${index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"}`}
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col space-y-1.5 sm:flex-1">
+                <div class="flex items-center gap-3 text-lg font-semibold tracking-tight text-label sm:text-xl">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chip transition duration-300 hover:rotate-12">
+                    <IconBriefcase className="h-5 w-5 text-label" stroke={1.75} />
+                  </div>
+
+                  {item.title}
+                </div>
+
+                <p class="pl-13 text-sm font-medium text-label-2 sm:text-base">
+                  {item.company}
+                </p>
+              </div>
+
+              <span class="ml-13 self-start whitespace-nowrap rounded-full bg-chip px-3 py-1 text-xs font-medium text-label-2 tabular-nums">
+                {item.date}
+              </span>
+            </div>
+
+            <!-- logros -->
+            {item.highlights ? (
+              <ul class="mt-5 space-y-2.5 border-t-[0.5px] border-separator pt-5 text-sm leading-relaxed text-label-2 sm:text-base">
+                {item.highlights.map((h) => (
+                  <li class="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-label-3"
+                    />
+                    <span>
+                      {withBold(h).map((p) =>
+                        p.bold ? (
+                          <strong class="font-semibold text-label">{p.text}</strong>
+                        ) : (
+                          p.text
+                        ),
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-5 border-t-[0.5px] border-separator pt-5 text-sm leading-relaxed text-label-2 sm:text-base">
+                {item.description}
+              </p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import { getPageData } from "~/shared/api/content"
+import { getLangFromUrl, getTranslatedPath } from "~/shared/i18n"
+
+const data = await getPageData(Astro.url, "page404")
+const homeHref = getTranslatedPath(getLangFromUrl(Astro.url))("/")
+---
+
+<section class="relative flex min-h-[calc(100svh-12rem)] w-full flex-col items-center justify-center px-4 py-16">
+  <h1
+    class="text-[10rem] sm:text-[12rem] md:text-[14rem]
+           font-bold tracking-tight
+           text-label leading-none select-none"
+  >
+    404
+  </h1>
+
+  <span
+    class="absolute top-1/2 -translate-y-1/2 rotate-12
+           px-3 py-1 rounded-md text-xs sm:text-sm font-medium
+           bg-label text-bg shadow-lift"
+  >
+    {data.title}
+  </span>
+
+  <a
+    href={homeHref}
+    class="group relative inline-flex mt-8
+           text-sm font-medium
+           text-label rounded-xl"
+  >
+    <span
+      class="absolute inset-0 rounded-xl
+             translate-x-1 translate-y-1
+             bg-label
+             transition-transform duration-300 ease-(--expo-out)
+             group-hover:translate-x-0 group-hover:translate-y-0"
+    ></span>
+
+    <span
+      class="relative inline-flex items-center justify-center
+             min-h-11 px-8 py-3 rounded-xl
+             border border-label bg-bg text-label
+             transition"
+    >
+      {data.description}
+    </span>
+  </a>
+</section>

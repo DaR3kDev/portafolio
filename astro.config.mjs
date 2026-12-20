@@ -28,5 +28,9 @@ export default defineConfig({
 		},
 	},
 
-	integrations: [sitemap(), preact({ compat: true })],
+	integrations: [
+		sitemap(),
+		// Preact con compatibilidad de React: mismo código, unas 10 veces menos JavaScript
+		preact({ compat: true }),
+	],
 })

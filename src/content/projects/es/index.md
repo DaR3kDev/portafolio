@@ -5,7 +5,7 @@ viewProject: 'Ver proyecto'
 
 projects:
   - title: 'Rustlings Web'
-    description: "Plataforma web interactiva para aprender Rust mediante ejercicios prácticos inspirados en el libro oficial 'The Rust Programming Language', ofreciendo una experiencia de aprendizaje moderna e intuitiva."
+    description: "Plataforma web para aprender Rust con ejercicios prácticos basados en el libro oficial 'The Rust Programming Language'."
     techs:
       - Astro
       - Tailwind CSS
@@ -15,7 +15,7 @@ projects:
     img: /img/rustlings-web.webp
 
   - title: 'Info Venezuela Ayuda Venezuela'
-    description: 'Portal web desarrollado para centralizar información esencial durante la emergencia causada por el sismo del 24 de junio de 2026, facilitando el acceso a centros de acopio, refugios, números de emergencia y recursos de ayuda para la comunidad.'
+    description: 'Portal que reúne la información de ayuda tras el sismo del 24 de junio de 2026: centros de acopio, refugios, números de emergencia y otros recursos para la comunidad.'
     techs:
       - Astro
       - Tailwind CSS

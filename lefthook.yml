@@ -2,11 +2,12 @@ pre-commit:
   parallel: true
   commands:
     check:
-      run: bunx @biomejs/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
+      run: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
       stage_fixed: true
 
+# Revisa todo el proyecto con el mismo comando que el CI (biome ci).
+# Así un cambio de versión de Biome que afecte archivos no modificados se detecta antes de subir.
 pre-push:
-  parallel: true
   commands:
     check:
-      run: bunx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true --colors=off $(git diff --name-only origin/main...HEAD)
+      run: bunx biome ci --colors=off .

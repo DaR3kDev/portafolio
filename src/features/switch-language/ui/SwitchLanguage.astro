@@ -1,0 +1,68 @@
+---
+import { IconLanguage } from "@tabler/icons-preact"
+import { getLangFromUrl, getTranslatedPath, languages } from "~/shared/i18n"
+
+const lang = getLangFromUrl(Astro.url)
+const translatePath = getTranslatedPath(lang)
+
+const locales = Object.values(languages)
+const label = lang === "es" ? "Cambiar idioma" : "Change language"
+---
+
+<div class="relative flex items-center">
+  <!-- Botón -->
+  <button
+    id="toggle-lenguajes"
+    type="button"
+    aria-label={label}
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="menu-lenguajes"
+    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border-[0.5px] border-separator bg-bg text-label-2 transition hover:bg-fill-2 hover:text-label"
+  >
+    <IconLanguage className="h-5 w-5" stroke={1.75} />
+  </button>
+
+  <!-- Menú -->
+  <div
+    id="menu-lenguajes"
+    role="menu"
+    class="absolute top-full right-0 z-50 mt-2 hidden w-28 overflow-hidden rounded-xl border-[0.5px] border-separator bg-cell p-1 shadow-lift"
+  >
+    {
+      locales.map(locale => (
+        <a
+          role="menuitem"
+          href={translatePath('/', locale.code)}
+          aria-current={locale.code === lang ? 'true' : undefined}
+          class:list={[
+            'flex min-h-10 w-full items-center justify-center rounded-lg px-3 text-sm transition hover:bg-fill-2',
+            locale.code === lang ? 'font-semibold text-label' : 'text-label-2',
+          ]}
+        >
+          {locale.name}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const langButton = document.getElementById('toggle-lenguajes')
+  const langMenu = document.getElementById('menu-lenguajes')
+
+  const setLangMenu = (open: boolean) => {
+    langMenu?.classList.toggle('hidden', !open)
+    langButton?.setAttribute('aria-expanded', String(open))
+  }
+
+  langButton?.addEventListener('click', e => {
+    e.stopPropagation()
+    setLangMenu(langMenu?.classList.contains('hidden') ?? false)
+  })
+
+  document.addEventListener('click', () => setLangMenu(false))
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setLangMenu(false)
+  })
+</script>
