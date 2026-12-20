@@ -1,5 +1,5 @@
-import { useStore } from "@nanostores/react"
-import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react"
+import { useStore } from "@nanostores/preact"
+import { IconChevronsLeft, IconChevronsRight } from "@tabler/icons-preact"
 import type { createPaginationStore } from "~/stores/paginationStore"
 import PaginationButton from "~/widgets/pagination/ui/pagination-button"
 

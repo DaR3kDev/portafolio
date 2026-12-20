@@ -1,39 +1,8 @@
-# Portafolio Profesional
+# Portafolio · Kevin Villegas
 
-Bienvenido a mi portafolio profesional.
+Mi portafolio profesional como desarrollador backend .NET. Muestra mi experiencia, proyectos, habilidades y formación, en español e inglés.
 
-Este proyecto presenta mi **experiencia, trayectoria, proyectos y habilidades como desarrollador de software**, con un enfoque en la construcción de aplicaciones modernas, escalables, mantenibles y centradas en una buena experiencia de usuario.
-
-El portafolio reúne información sobre mi perfil profesional, tecnologías que manejo, proyectos destacados y diferentes formas de contacto.
-
----
-
-## Características
-
-- Presentación de experiencia profesional.
-- Proyectos destacados y trabajos realizados.
-- Tecnologías y herramientas utilizadas.
-- Diseño completamente responsive.
-- Interfaz moderna, minimalista y profesional.
-- Optimización para rendimiento y velocidad.
-- Despliegue orientado a producción.
-- Información de contacto profesional.
-
----
-
-## Vista Mobile
-
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/bc2b0624-71f6-410d-9c28-47c6c487dd12"
-    alt="Vista móvil del portafolio"
-    width="300"
-  />
-</p>
-
----
-
-## Vista Escritorio
+**Sitio:** https://portafolio-opal-beta-55.vercel.app/
 
 <p align="center">
   <img
@@ -43,284 +12,143 @@ El portafolio reúne información sobre mi perfil profesional, tecnologías que 
   />
 </p>
 
----
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/bc2b0624-71f6-410d-9c28-47c6c487dd12"
+    alt="Vista móvil del portafolio"
+    width="300"
+  />
+</p>
 
-## Sobre el Proyecto
+## Qué tiene
 
-El portafolio fue desarrollado con un enfoque **minimalista, moderno y profesional**, priorizando una estructura clara y una experiencia de navegación sencilla.
-
-La interfaz está diseñada para adaptarse a diferentes tamaños de pantalla, permitiendo consultar el contenido cómodamente desde computadores, tablets y dispositivos móviles.
-
-### Objetivos principales
-
-- Mostrar mi experiencia profesional y trayectoria.
-- Presentar proyectos personales y profesionales.
-- Dar a conocer mis conocimientos técnicos.
-- Mostrar las tecnologías con las que trabajo.
-- Facilitar el contacto para oportunidades profesionales.
-- Mantener una experiencia consistente en diferentes dispositivos.
-- Aplicar buenas prácticas de desarrollo y organización del código.
-
----
-
-## Perfil Profesional
-
-Soy desarrollador de software orientado a la construcción de soluciones prácticas para problemas reales.
-
-Mi experiencia se enfoca principalmente en el desarrollo **Backend y Full Stack**, trabajando con tecnologías del ecosistema **.NET, C#, React, TypeScript y bases de datos relacionales y no relacionales**.
-
-Me interesa especialmente escribir código mantenible, diseñar soluciones escalables y trabajar en equipos donde exista colaboración, aprendizaje continuo y buenas prácticas de ingeniería de software.
-
----
+- **Bilingüe:** español en `/` e inglés en `/en/`, con un CV descargable para cada idioma.
+- **Tema claro y oscuro:** sigue la preferencia del sistema y recuerda la elección del visitante.
+- **Secciones:** datos clave, experiencia, habilidades con logos, proyectos con filtro, diplomas con visor, sobre mí y contacto.
+- **Liviano:** unos 17 KB de JavaScript comprimido. Los filtros y el visor de diplomas solo cargan su código cuando el visitante llega a esa sección.
+- **Accesible:** botones de al menos 44 px, navegación con teclado, foco visible y respeto por "reducir movimiento" y "reducir transparencia".
+- **Seguro:** Content-Security-Policy con hashes y cabeceras de seguridad en Vercel.
 
 ## Tecnologías
 
-### Frontend
+| Uso                      | Herramienta                                                                 |
+| ------------------------ | --------------------------------------------------------------------------- |
+| Framework                | [Astro](https://astro.build) 7                                              |
+| Componentes interactivos | [Preact](https://preactjs.com) con compatibilidad de React                  |
+| Estilos                  | [Tailwind CSS](https://tailwindcss.com) 4                                   |
+| Estado                   | [nanostores](https://github.com/nanostores/nanostores)                      |
+| Íconos                   | [Tabler Icons](https://tabler.io/icons) y logos de [svgl](https://svgl.app) |
+| Lint y formato           | [Biome](https://biomejs.dev)                                                |
+| Git hooks                | [Lefthook](https://lefthook.dev)                                            |
+| Gestor de paquetes       | [bun](https://bun.sh)                                                       |
+| Despliegue               | [Vercel](https://vercel.com) con GitHub Actions                             |
 
-- React
-- TypeScript
-- Astro
-- Tailwind CSS
-- HTML5
-- CSS3
-- Vite
+## Empezar
 
-### Backend
-
-- C#
-- .NET
-- ASP.NET Core
-- ASP.NET MVC
-- REST APIs
-- Node.js
-- NestJS
-
-### Bases de datos
-
-- SQL Server
-- PostgreSQL
-- MongoDB
-- Redis
-- Entity Framework Core
-- Prisma
-
-### Infraestructura y herramientas
-
-- Docker
-- Docker Compose
-- Git
-- GitHub
-- GitHub Actions
-- Vercel
-- Azure
-- Postman
-
-### Calidad y desarrollo
-
-- Biome
-- ESLint
-- Prettier
-- Conventional Commits
-- Lefthook
-- CI/CD
-
----
-
-## Estructura General
-
-El proyecto está organizado buscando mantener una separación clara entre componentes, páginas, recursos y lógica de la aplicación.
-
-```text
-portfolio/
-├── public/
-├── src/
-│   ├── components/
-│   ├── layouts/
-│   ├── pages/
-│   ├── sections/
-│   └── styles/
-├── .gitignore
-├── biome.json
-├── lefthook.yml
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-> La estructura puede variar dependiendo de la versión actual del proyecto.
-
----
-
-## Instalación
-
-### Requisitos
-
-Antes de ejecutar el proyecto necesitas tener instalado:
-
-- Git
-- Bun
-- Node.js, si alguna dependencia o herramienta del proyecto lo requiere.
-
-### 1. Clonar el repositorio
+Necesitas [bun](https://bun.sh) en la versión indicada en `.bun-version` (1.5.0).
 
 ```bash
-git clone https://github.com/tu-usuario/tu-repositorio.git
-```
-
-### 2. Entrar al proyecto
-
-```bash
-cd tu-repositorio
-```
-
-### 3. Instalar dependencias
-
-```bash
+git clone https://github.com/DaR3kDev/portafolio.git
+cd portafolio
 bun install
-```
-
-### 4. Ejecutar en desarrollo
-
-```bash
 bun run dev
 ```
 
-La aplicación estará disponible en la URL local indicada por el servidor de desarrollo.
+El sitio queda en http://localhost:4321. `bun install` también instala los git hooks.
 
----
+## Comandos
 
-## Calidad de Código
+| Comando           | Qué hace                                                            |
+| ----------------- | ------------------------------------------------------------------- |
+| `bun run dev`     | Servidor de desarrollo                                              |
+| `bun run build`   | Genera el sitio en `dist/`                                          |
+| `bun run preview` | Sirve el build para revisarlo antes de desplegar                    |
+| `bun run lint`    | Revisa el código con Biome, sin cambiar nada                        |
+| `bun run format`  | Formatea el código                                                  |
+| `bun run check`   | Formatea, ordena imports y corrige lo que Biome pueda arreglar solo |
 
-El proyecto utiliza **Biome** para mantener estándares consistentes de formato y calidad del código.
+## Editar el contenido
 
-También se utilizan hooks de Git mediante **Lefthook** para realizar verificaciones automáticamente durante el flujo de desarrollo.
+Todo el texto vive en `src/content/`, con una carpeta por idioma (`es/` y `en/`). Al cambiar algo, edita los dos idiomas.
 
-### Verificar el proyecto
+| Carpeta       | Contenido                                                                               |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `blog/`       | Nombre, cargo y presentación del inicio                                                 |
+| `experience/` | Trabajos. En los logros, `**texto**` se muestra en negrita                              |
+| `aboutme/`    | Sobre mí, ubicación, idiomas y habilidades por grupo                                    |
+| `projects/`   | Proyectos. Las capturas van en `public/img/` (1280 px de ancho, en WebP)                |
+| `education/`  | Diplomas. Las imágenes van en `src/shared/assets/education/` y los PDF en `public/pdf/` |
+| `footer/`     | Enlaces del pie de página                                                               |
+| `404/`        | Textos de la página de error                                                            |
 
-```bash
-bun run check
-```
+Otros archivos útiles:
 
-### Corregir automáticamente
+- **CV:** `public/pdf/cv/CVKevin.pdf` (español) y `public/pdf/cv/CVKevin-English.pdf` (inglés).
+- **Logos de habilidades:** descárgalos de [svgl.app](https://svgl.app) a `public/img/skills/` y regístralos en `src/_pages/home/config/skillLogos.ts` con el mismo nombre que usas en `aboutme/`. Las habilidades sin logo muestran un ícono genérico.
+- **Textos de interfaz** (botones, paginación, etiquetas): `src/_pages/home/config/labels.ts`.
+- **Datos clave del inicio:** se calculan solos a partir de la experiencia, las habilidades y los diplomas.
 
-```bash
-bun run check:write
-```
+> Biome no formatea los archivos `.md`: su formateador de Markdown rompe la sangría del frontmatter YAML.
 
-### Formatear el proyecto
+## Estructura
 
-```bash
-bun run format
-```
-
-### Ejecutar lint
-
-```bash
-bun run lint
-```
-
-Los hooks también ejecutan verificaciones automáticamente antes de realizar commits y pushes.
-
----
-
-## Git Hooks
-
-El proyecto utiliza Lefthook para automatizar las validaciones.
-
-### Pre-commit
-
-Antes de crear un commit, Biome analiza los archivos modificados y puede aplicar correcciones automáticamente.
+El código sigue [Feature-Sliced Design](https://feature-sliced.design). Cada capa solo importa de las que están debajo, y cada módulo expone lo público en su `index.ts`.
 
 ```text
-git commit
-    ↓
-Lefthook
-    ↓
-Biome
-    ↓
-Correcciones automáticas
-    ↓
-Stage de archivos corregidos
-    ↓
-Commit
+src/
+├── pages/        Rutas de Astro (solo componen la página)
+├── app/          Layout global y estilos (tokens de diseño)
+├── _pages/       Páginas: home (con sus secciones) y not-found
+├── widgets/      Bloques compartidos: navbar, footer, background
+├── features/     Acciones del usuario: toggle-theme, switch-language
+├── entities/     Modelos de negocio: project
+├── shared/       Utilidades: api, i18n, lib, ui y assets
+└── content/      Contenido en Markdown (es / en)
 ```
 
-### Pre-push
+La capa de páginas se llama `_pages` porque Astro reserva `src/pages` para las rutas.
 
-Antes de enviar cambios al repositorio remoto, Biome realiza una validación sin modificar los archivos.
+## Calidad y CI/CD
+
+**Git hooks (Lefthook):**
+
+- **pre-commit:** Biome corrige los archivos modificados y los vuelve a agregar al commit.
+- **pre-push:** Biome revisa los cambios sin modificarlos y bloquea el push si hay errores.
+
+**Flujo de ramas:**
 
 ```text
-git push
-    ↓
-Lefthook
-    ↓
-Biome
-    ↓
-Validación
-    ↓
-Push permitido / rechazado
+rama de trabajo ──PR──▶ developer ──PR──▶ main
+                         │                 │
+                    vista previa       producción
 ```
 
-Esto ayuda a evitar que código con problemas de formato o calidad llegue al repositorio remoto.
+Crea las ramas de trabajo desde `developer` (por ejemplo `feat/...`, `fix/...`, `ci/...`) y abre el PR contra `developer`. Cuando la vista previa se vea bien, abre un PR de `developer` a `main`.
 
----
+**GitHub Actions:**
 
-## Producción
+- **`ci.yml`:** en cada pull request y en cada push a `developer` o `main`, instala con el lockfile congelado, corre `biome ci` y compila.
+- **`deploy.yml`:** cuando el CI pasa, despliega a Vercel: `developer` como vista previa y `main` en producción. También se puede lanzar a mano desde la pestaña Actions.
 
-El proyecto está preparado para ser desplegado en plataformas modernas de hosting.
+El despliegue necesita estos secretos en el repositorio: `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`.
 
-Actualmente se utiliza:
+**Dependabot:** revisa las dependencias los lunes y las GitHub Actions una vez al mes, y abre sus PR contra `developer`. Agrupa los paquetes relacionados (Astro, Preact, Tailwind) para abrir menos pull requests.
 
-- **Vercel** para despliegue.
-- **GitHub** para control de versiones y colaboración.
+## Seguridad
 
-El flujo de despliegue puede integrarse con CI/CD para automatizar las validaciones y publicaciones de nuevas versiones.
-
----
-
-## Mejoras y Evolución
-
-Este proyecto se encuentra en evolución constante.
-
-Algunas mejoras que pueden incorporarse progresivamente:
-
-- Mejoras de accesibilidad.
-- Optimización adicional de rendimiento.
-- SEO avanzado.
-- Analítica de visitas.
-- Nuevos proyectos y experiencias profesionales.
-- Nuevas animaciones e interacciones.
-- Mejoras en responsive design.
-- Automatización del proceso de CI/CD.
-- Pruebas automatizadas.
-
----
+- **Content-Security-Policy:** Astro calcula un hash de cada script y estilo, así que solo se ejecuta lo que genera el build.
+- **Cabeceras en `vercel.json`:** HSTS, bloqueo de incrustación en otros sitios, aislamiento entre orígenes y permisos del navegador desactivados.
+- **PDF con `noindex`:** el CV y los diplomas no aparecen en buscadores.
+- **Diplomas sin modificar:** tienen firma digital del SENA, que se invalida si el archivo se modifica.
+- **Dependencias:** `bun audit` sin vulnerabilidades. El `overrides` de `package.json` fuerza `css-what` 8.1 hasta que Astro y Preact lo actualicen por su cuenta.
 
 ## Contacto
 
-Si deseas conocer más sobre mi experiencia, proyectos o posibilidades de colaboración, puedes encontrar mis perfiles profesionales y medios de contacto dentro del portafolio.
-
-**GitHub:**
-https://github.com/DaR3kDev
-
-**LinkedIn:**
-https://www.linkedin.com/in/kevin-villegas-666bb61ab/
-
-**Portafolio:**
-https://portafolio-opal-beta-55.vercel.app/
-
----
+- **GitHub:** https://github.com/DaR3kDev
+- **LinkedIn:** https://www.linkedin.com/in/kevin-villegas-666bb61ab/
 
 ## Licencia
 
-Este proyecto corresponde a un **portafolio personal y profesional**.
-
-El código puede ser consultado como referencia para fines educativos o de aprendizaje, pero el contenido personal, información profesional, diseños, textos, imágenes y demás recursos asociados al portafolio no deben ser reutilizados o presentados como propios sin autorización.
-
----
-
-## Créditos
+El código se puede consultar como referencia para aprender. El contenido personal (textos, experiencia, imágenes, CV y diplomas) no se puede reutilizar ni presentar como propio sin autorización.
 
 Desarrollado por **Kevin Andrés Villegas Pérez**.
-
-Construido con tecnologías modernas y buenas prácticas de desarrollo de software.
