@@ -1,0 +1,46 @@
+---
+import { IconBrandLinkedin, IconMail } from "@tabler/icons-preact"
+import { homeLabels } from "~/_pages/home/config/labels"
+import { getPageData } from "~/shared/api/content"
+import { getLangFromUrl } from "~/shared/i18n"
+
+const labels = homeLabels[getLangFromUrl(Astro.url)].contact
+const footer = await getPageData(Astro.url, "footer")
+const findLink = (icon: string) => footer.links.find((link: { icon: string }) => link.icon === icon)?.href
+const mail = findLink("Mail")
+const linkedin = findLink("Linkedin")
+---
+
+<section id="contact" class="px-4 pb-24 pt-8 sm:px-6 sm:pb-28 lg:px-8">
+  <div class="mx-auto max-w-4xl rounded-[22px] bg-cell ring-1 ring-edge px-6 py-14 text-center shadow-soft sm:px-12 sm:py-16">
+    <h2 class="text-balance text-3xl font-semibold tracking-[-0.03em] text-label sm:text-4xl md:text-5xl">
+      {labels.title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-label-2 sm:text-lg">
+      {labels.text}
+    </p>
+
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      {mail && (
+        <a
+          href={mail}
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-label px-6 text-sm font-medium text-bg transition-opacity hover:opacity-85 sm:text-base"
+        >
+          <IconMail className="h-5 w-5" stroke={1.75} aria-hidden="true" />
+          {labels.email}
+        </a>
+      )}
+      {linkedin && (
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-fill px-6 text-sm font-medium text-label transition-colors hover:bg-fill-2 sm:text-base"
+        >
+          <IconBrandLinkedin className="h-5 w-5" stroke={1.75} aria-hidden="true" />
+          LinkedIn
+        </a>
+      )}
+    </div>
+  </div>
+</section>

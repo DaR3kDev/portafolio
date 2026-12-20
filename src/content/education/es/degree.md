@@ -1,12 +1,19 @@
 ---
-title: 'Diplomas y Certificaciones'
+title: 'Diplomas y certificaciones'
 view: Ver PDF
-certification: Ver Certificación
+certification: Ver certificado
 diplomas:
+  - title: 'Ingeniería de Sistemas'
+    institution: 'Corporación de Estudios Tecnológicos del Norte del Valle'
+    type: 'Pregrado'
+    description: 'Carrera universitaria en curso en Cartago, Valle del Cauca.'
+    date: '2024 - Actualidad'
+    skills: []
+
   - title: 'Análisis y Desarrollo de Software'
     institution: 'SENA'
     type: 'Tecnólogo'
-    description: 'Programa intensivo en tecnologías web modernas y metodologías ágiles, con énfasis en desarrollo full-stack y buenas prácticas de ingeniería.'
+    description: 'Programa intensivo de tecnologías web y metodologías ágiles, centrado en desarrollo full-stack y buenas prácticas de ingeniería.'
     date: '2022 - 2024'
     skills:
       - Programación
@@ -23,7 +30,7 @@ diplomas:
   - title: 'English Dot Works 1'
     institution: 'SENA'
     type: 'Curso de Idiomas'
-    description: 'Curso introductorio de inglés enfocado en gramática básica, vocabulario y habilidades de comunicación cotidiana'
+    description: 'Curso introductorio de inglés: gramática básica, vocabulario y conversación cotidiana.'
     date: '2022'
     skills:
       - Inglés básico
@@ -36,7 +43,7 @@ diplomas:
   - title: 'Inglés Básico - Nivel 3'
     institution: 'SENA'
     type: 'Curso de Idiomas'
-    description: 'Curso de inglés orientado a fortalecer las habilidades de escucha, lectura y expresión oral a nivel básico (A2)'
+    description: 'Curso de inglés básico (A2) de escucha, lectura y expresión oral.'
     date: '2022'
     skills:
       - Inglés A2

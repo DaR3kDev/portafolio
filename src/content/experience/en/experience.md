@@ -2,13 +2,33 @@
 title: 'Experience'
 description: 'My professional background'
 experience:
-  - title: 'Junior Backend Developer'
-    company: 'Softtek'
-    date: '2025 - 2026'
-    description: 'I collaborated on the support and maintenance of a running system based on legacy code, thus helping to maintain its operational continuity and stability. I examined functional needs to establish solutions, wrote documentation for non-technical users, and worked with teams from various disciplines using the Waterfall methodology.'
+  - title: 'Development Engineer (internship)'
+    company: 'Outsourcing S.A.S · Pereira'
+    date: 'Jun 2026 - Nov 2026'
+    highlights:
+      - 'Built and maintained features for business applications with **.NET**, **Blazor**, and **SQL Server**.'
+      - 'Built, integrated, and consumed APIs to connect systems and services.'
+      - 'Handled tickets and incidents: analysis, fixes, and follow-up.'
+      - 'Ran functional and QA tests on new features and fixes before each release.'
+      - 'Deployed changes across environments.'
+      - 'Wrote instructions and helped users get started with new features.'
 
   - title: 'Backend Developer'
-    company: 'Colombiana de Accesorios'
-    date: '2024 - 2025'
-    description: 'I collaborated on the adaptation and updating of essential modules of an ERP created in .NET, which included inventories, product catalog, and quotations. I improved SQL queries in MySQL, which allowed to decrease response times by 35%; minimized inventory differences through real-time validation and restructuring of critical logic; and created a quotation module to generate invoices and assign products to customers.'
+    company: 'Softtek · Bogotá'
+    date: 'Apr 2025 - Feb 2026'
+    highlights:
+      - 'Supported a production system built on legacy code and kept it stable.'
+      - 'Wrote user documentation for non-technical users.'
+      - 'Analyzed functional requirements to define the structure of the solution.'
+      - 'Worked with cross-functional teams using the Waterfall methodology.'
+
+  - title: 'Backend Developer'
+    company: 'Colombiana Accesorios · Cartago'
+    date: 'Feb 2024 - Feb 2025'
+    highlights:
+      - 'Migrated and modernized core modules of a **.NET** ERP: quotes, product catalog, and inventory.'
+      - 'Built a quoting module that generates invoices and assigns products to customers.'
+      - 'Cut inventory discrepancies by **10%** with real-time validation and refactoring of critical logic.'
+      - 'Optimized **MySQL** queries with normalization and indexes, cutting response times by **35%**.'
+      - 'Documented technical flows so new developers could learn the system faster.'
 ---

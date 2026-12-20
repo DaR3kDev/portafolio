@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from "astro"
+import { homeLabels } from "~/_pages/home/config/labels"
+import { getPageData } from "~/shared/api/content"
+import { getLangFromUrl } from "~/shared/i18n"
+import EducationGrid from "./EducationGrid"
+
+const images = import.meta.glob<{ default: ImageMetadata }>("~/shared/assets/education/*.webp", {
+	eager: true,
+})
+
+const allEducation = await getPageData(Astro.url, "education")
+const labels = homeLabels[getLangFromUrl(Astro.url)]
+---
+
+<section id="education" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+  <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+    <h2 class="text-balance text-3xl font-semibold tracking-[-0.03em] text-label sm:text-4xl md:text-5xl">
+      {allEducation.title}
+    </h2>
+  </div>
+
+  <!-- Grid -->
+  <EducationGrid
+    diplomas={allEducation.diplomas}
+    images={images}
+    labels={{
+      view: allEducation.view,
+      certification: allEducation.certification,
+      preview: labels.diplomaPreview,
+      close: labels.close,
+    }}
+    paginationLabels={labels.pagination}
+    client:visible
+  />
+</section>

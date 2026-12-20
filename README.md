@@ -75,7 +75,7 @@ Todo el texto vive en `src/content/`, con una carpeta por idioma (`es/` y `en/`)
 | ------------- | --------------------------------------------------------------------------------------- |
 | `blog/`       | Nombre, cargo y presentación del inicio                                                 |
 | `experience/` | Trabajos. En los logros, `**texto**` se muestra en negrita                              |
-| `aboutme/`    | Sobre mí, ubicación, idiomas y habilidades por grupo                                    |
+| `about/`      | Sobre mí, ubicación, idiomas y habilidades por grupo                                    |
 | `projects/`   | Proyectos. Las capturas van en `public/img/` (1280 px de ancho, en WebP)                |
 | `education/`  | Diplomas. Las imágenes van en `src/shared/assets/education/` y los PDF en `public/pdf/` |
 | `footer/`     | Enlaces del pie de página                                                               |
@@ -84,7 +84,7 @@ Todo el texto vive en `src/content/`, con una carpeta por idioma (`es/` y `en/`)
 Otros archivos útiles:
 
 - **CV:** `public/pdf/cv/CVKevin.pdf` (español) y `public/pdf/cv/CVKevin-English.pdf` (inglés).
-- **Logos de habilidades:** descárgalos de [svgl.app](https://svgl.app) a `public/img/skills/` y regístralos en `src/_pages/home/config/skillLogos.ts` con el mismo nombre que usas en `aboutme/`. Las habilidades sin logo muestran un ícono genérico.
+- **Logos de habilidades:** descárgalos de [svgl.app](https://svgl.app) a `public/img/skills/` y regístralos en `src/_pages/home/config/skillLogos.ts` con el mismo nombre que usas en `about/`. Las habilidades sin logo muestran un ícono genérico.
 - **Textos de interfaz** (botones, paginación, etiquetas): `src/_pages/home/config/labels.ts`.
 - **Datos clave del inicio:** se calculan solos a partir de la experiencia, las habilidades y los diplomas.
 
@@ -115,14 +115,24 @@ La capa de páginas se llama `_pages` porque Astro reserva `src/pages` para las 
 - **pre-commit:** Biome corrige los archivos modificados y los vuelve a agregar al commit.
 - **pre-push:** Biome revisa los cambios sin modificarlos y bloquea el push si hay errores.
 
+**Flujo de ramas:**
+
+```text
+rama de trabajo ──PR──▶ developer ──PR──▶ main
+                         │                 │
+                    vista previa       producción
+```
+
+Crea las ramas de trabajo desde `developer` (por ejemplo `feat/...`, `fix/...`, `ci/...`) y abre el PR contra `developer`. Cuando la vista previa se vea bien, abre un PR de `developer` a `main`.
+
 **GitHub Actions:**
 
-- **`ci.yml`:** en cada pull request y en cada push a `main`, instala con el lockfile congelado, corre `biome ci` y compila.
-- **`deploy.yml`:** despliega a Vercel solo cuando el CI pasa en `main`. También se puede lanzar a mano desde la pestaña Actions.
+- **`ci.yml`:** en cada pull request y en cada push a `developer` o `main`, instala con el lockfile congelado, corre `biome ci` y compila.
+- **`deploy.yml`:** cuando el CI pasa, despliega a Vercel: `developer` como vista previa y `main` en producción. También se puede lanzar a mano desde la pestaña Actions.
 
 El despliegue necesita estos secretos en el repositorio: `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID`.
 
-**Dependabot:** revisa las dependencias los lunes y las GitHub Actions una vez al mes. Agrupa los paquetes relacionados (Astro, Preact, Tailwind) para abrir menos pull requests.
+**Dependabot:** revisa las dependencias los lunes y las GitHub Actions una vez al mes, y abre sus PR contra `developer`. Agrupa los paquetes relacionados (Astro, Preact, Tailwind) para abrir menos pull requests.
 
 ## Seguridad
 

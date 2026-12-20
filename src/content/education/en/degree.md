@@ -3,10 +3,17 @@ title: 'Diplomas and Certifications'
 view: View PDF
 certification: View Certification
 diplomas:
+  - title: 'Systems Engineering'
+    institution: 'Corporación de Estudios Tecnológicos del Norte del Valle'
+    type: 'Undergraduate degree'
+    description: 'University degree in progress in Cartago, Valle del Cauca.'
+    date: '2024 - Present'
+    skills: []
+
   - title: 'Software Analysis and Development'
     institution: 'SENA'
     type: 'Technologist'
-    description: 'Intensive program in modern web technologies and agile methodologies, emphasizing full-stack development and best engineering practices.'
+    description: 'Intensive program in web technologies and agile methods, focused on full-stack development and good engineering practices.'
     date: '2022 - 2024'
     skills:
       - Programming
@@ -23,7 +30,7 @@ diplomas:
   - title: 'English Dot Works 1'
     institution: 'SENA'
     type: 'Language Course'
-    description: 'Introductory English course focused on basic grammar, vocabulary, and everyday communication skills.'
+    description: 'Introductory English course covering basic grammar, vocabulary, and everyday conversation.'
     date: '2022'
     skills:
       - Basic English
@@ -36,7 +43,7 @@ diplomas:
   - title: 'Basic English - Level 3'
     institution: 'SENA'
     type: 'Language Course'
-    description: 'English course aimed at strengthening listening, reading, and speaking skills at a basic (A2) level.'
+    description: 'Basic English course (A2) covering listening, reading, and speaking.'
     date: '2022'
     skills:
       - English A2

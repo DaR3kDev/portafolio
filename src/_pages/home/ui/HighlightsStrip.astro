@@ -1,0 +1,47 @@
+---
+import { homeLabels } from "~/_pages/home/config/labels"
+import { getPageData } from "~/shared/api/content"
+import { getLangFromUrl } from "~/shared/i18n"
+
+// Todas las cifras salen del contenido real: si cambias tu experiencia o habilidades, se actualizan solas
+const labels = homeLabels[getLangFromUrl(Astro.url)].highlights
+
+const [experience, about, education] = await Promise.all([
+	getPageData(Astro.url, "experience"),
+	getPageData(Astro.url, "about"),
+	getPageData(Astro.url, "education"),
+])
+
+const jobs = experience.experience as { company: string; date: string }[]
+
+const startYears = jobs.map((job) => Number(job.date.match(/\d{4}/)?.[0])).filter((year) => year > 0)
+
+const firstYear = startYears.length ? Math.min(...startYears) : null
+
+const companies = new Set(jobs.map((job) => job.company)).size
+
+// Solo cuenta lo que tiene certificado (imagen o PDF); la carrera en curso no
+const certificates = (education.diplomas as { image?: string; file?: string }[]).filter((d) => d.image || d.file).length
+
+const technologies = about.skills.flatMap((skill) => skill.items).length
+
+const stats = [
+	firstYear && { value: String(firstYear), label: labels.since },
+	companies > 0 && { value: String(companies), label: labels.companies },
+	technologies > 0 && { value: String(technologies), label: labels.technologies },
+	certificates > 0 && { value: String(certificates), label: labels.diplomas },
+].filter(Boolean) as { value: string; label: string }[]
+---
+
+<section aria-label={labels.title} class="px-4 sm:px-6 lg:px-8">
+  <dl class="mx-auto grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-separator ring-1 ring-edge lg:grid-cols-4">
+    {stats.map((stat) => (
+      <div class="flex flex-col items-center gap-1.5 bg-cell px-4 py-7 text-center">
+        <dt class="order-2 text-[0.8125rem] leading-snug text-label-2">{stat.label}</dt>
+        <dd class="order-1 text-4xl font-semibold leading-none tracking-[-0.03em] text-label tabular-nums">
+          {stat.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
