@@ -1,5 +1,5 @@
 ---
-import { IconLanguage } from "@tabler/icons-react"
+import { IconLanguage } from "@tabler/icons-preact"
 import { type Lang, languages } from "~/shared/i18n/config"
 import { getLangFromUrl, getTranslatedPath } from "~/shared/i18n/utils"
 
@@ -37,34 +37,32 @@ const locales = Object.values(languages)
            shadow-lg
            hidden overflow-hidden z-50"
   >
-    {
-      locales.map(locale => (
-        <a
-          href={translatePath('/', locale.code as Lang)}
-          class="block w-full text-center
+    {locales.map((locale) => (
+      <a
+        href={translatePath("/", locale.code as Lang)}
+        class="block w-full text-center
                  px-3 py-2
                  text-xs sm:text-sm
                  text-gray-800 dark:text-gray-300
                  hover:bg-black/5 dark:hover:bg-white/10
                  transition"
-        >
-          {locale.name}
-        </a>
-      ))
-    }
+      >
+        {locale.name}
+      </a>
+    ))}
   </div>
 </div>
 
 <script is:inline>
-  const button = document.getElementById('toggle-lenguajes')
-  const menu = document.getElementById('menu-lenguajes')
+  const button = document.getElementById("toggle-lenguajes");
+  const menu = document.getElementById("menu-lenguajes");
 
-  button?.addEventListener('click', e => {
-    e.stopPropagation()
-    menu?.classList.toggle('hidden')
-  })
+  button?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu?.classList.toggle("hidden");
+  });
 
-  document.addEventListener('click', () => {
-    menu?.classList.add('hidden')
-  })
+  document.addEventListener("click", () => {
+    menu?.classList.add("hidden");
+  });
 </script>

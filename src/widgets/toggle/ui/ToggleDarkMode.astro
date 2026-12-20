@@ -1,5 +1,5 @@
 ---
-import { IconMoon, IconSun } from "@tabler/icons-react"
+import { IconMoon, IconSun } from "@tabler/icons-preact"
 ---
 
 <button
@@ -16,40 +16,36 @@ import { IconMoon, IconSun } from "@tabler/icons-react"
          focus:outline-none"
 >
   <!-- Icono Sol -->
-  <IconSun
-    className="absolute w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-gray-800 dark:text-gray-200"
-  />
+  <IconSun className="absolute w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-gray-800 dark:text-gray-200" />
 
   <!-- Icono Luna -->
-  <IconMoon
-    className="absolute w-4 h-4 sm:w-5 sm:h-5 block dark:hidden text-gray-800 dark:text-gray-200"
-  />
+  <IconMoon className="absolute w-4 h-4 sm:w-5 sm:h-5 block dark:hidden text-gray-800 dark:text-gray-200" />
 </button>
 
 <script>
-  const toggle = document.querySelector('#theme-toggle')
-  const root = document.documentElement
+  const toggle = document.querySelector("#theme-toggle");
+  const root = document.documentElement;
 
-  const savedTheme = localStorage.theme
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const savedTheme = localStorage.theme;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
   const setTheme = (theme: string) => {
-    root.setAttribute('data-theme', theme)
-    localStorage.theme = theme
-  }
+    root.setAttribute("data-theme", theme);
+    localStorage.theme = theme;
+  };
 
-  setTheme(savedTheme || (systemDark ? 'dark' : 'light'))
+  setTheme(savedTheme || (systemDark ? "dark" : "light"));
 
   const switchTheme = () => {
-    const current = root.getAttribute('data-theme')
-    setTheme(current === 'dark' ? 'light' : 'dark')
-  }
+    const current = root.getAttribute("data-theme");
+    setTheme(current === "dark" ? "light" : "dark");
+  };
 
-  toggle?.addEventListener('click', () => {
-    if ('startViewTransition' in document) {
-      document.startViewTransition(switchTheme)
+  toggle?.addEventListener("click", () => {
+    if ("startViewTransition" in document) {
+      document.startViewTransition(switchTheme);
     } else {
-      switchTheme()
+      switchTheme();
     }
-  })
+  });
 </script>

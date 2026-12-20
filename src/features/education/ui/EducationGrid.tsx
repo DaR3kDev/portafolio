@@ -1,4 +1,4 @@
-import { useStore } from "@nanostores/react"
+import { useStore } from "@nanostores/preact"
 import { useMemo, useState } from "react"
 import { createPaginationStore } from "~/stores/paginationStore"
 import Pagination from "~/widgets/pagination/ui/pagination"

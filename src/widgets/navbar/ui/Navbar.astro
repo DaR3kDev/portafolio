@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets"
-import { IconMenu2, IconX } from "@tabler/icons-react"
+import { IconMenu2, IconX } from "@tabler/icons-preact"
 
 import Logo from "~/assets/image/logo.webp"
 import { getLangFromUrl, getTranslatedPath, getTranslations } from "~/shared/i18n/utils"
@@ -34,16 +34,14 @@ const navbarItems = [
 
       <!-- Desktop Menu -->
       <div class="hidden flex-1 justify-center gap-8 md:flex">
-        {
-          navbarItems.map(item => (
-            <a
-              href={translatePath(item.href)}
-              class="nav-link text-sm font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
-            >
-              {item.name}
-            </a>
-          ))
-        }
+        {navbarItems.map((item) => (
+          <a
+            href={translatePath(item.href)}
+            class="nav-link text-sm font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
+          >
+            {item.name}
+          </a>
+        ))}
       </div>
 
       <!-- Controls -->
@@ -69,82 +67,80 @@ const navbarItems = [
     class="hidden border-t border-black/10 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/95 md:hidden"
   >
     <div class="flex flex-col gap-6 px-6 py-6 text-center">
-      {
-        navbarItems.map(item => (
-          <a
-            href={translatePath(item.href)}
-            class="mobile-link nav-link text-base font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
-          >
-            {item.name}
-          </a>
-        ))
-      }
+      {navbarItems.map((item) => (
+        <a
+          href={translatePath(item.href)}
+          class="mobile-link nav-link text-base font-medium text-gray-700 transition-colors duration-300 hover:text-black dark:text-gray-300 dark:hover:text-white"
+        >
+          {item.name}
+        </a>
+      ))}
     </div>
   </div>
 </nav>
 
 <script is:inline>
-  const menuBtn = document.getElementById('menu-btn')
-  const mobileMenu = document.getElementById('mobile-menu')
-  const iconOpen = document.getElementById('icon-open')
-  const iconClose = document.getElementById('icon-close')
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
 
-  menuBtn?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden')
-    iconOpen?.classList.toggle('hidden')
-    iconClose?.classList.toggle('hidden')
-  })
+  menuBtn?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+    iconOpen?.classList.toggle("hidden");
+    iconClose?.classList.toggle("hidden");
+  });
 
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden')
-      iconOpen?.classList.remove('hidden')
-      iconClose?.classList.add('hidden')
-    })
-  })
+  document.querySelectorAll(".mobile-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu?.classList.add("hidden");
+      iconOpen?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
+    });
+  });
 
-  const navbar = document.getElementById('navbar')
+  const navbar = document.getElementById("navbar");
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     if (window.scrollY > 40) {
-      navbar?.classList.add('shadow-md')
+      navbar?.classList.add("shadow-md");
     } else {
-      navbar?.classList.remove('shadow-md')
+      navbar?.classList.remove("shadow-md");
     }
-  })
+  });
 
-  const sections = document.querySelectorAll('section')
-  const navLinks = document.querySelectorAll('.nav-link')
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
 
   function updateActiveLink() {
-    let current = ''
+    let current = "";
 
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop
-      const sectionHeight = section.clientHeight
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
 
       if (window.scrollY >= sectionTop - 200 && window.scrollY < sectionTop + sectionHeight - 200) {
-        current = section.id
+        current = section.id;
       }
-    })
+    });
 
-    navLinks.forEach(link => {
+    navLinks.forEach((link) => {
       link.classList.remove(
-        'text-black',
-        'text-white',
-        'dark:text-white',
-        'dark:text-gray-300',
-        'text-gray-700',
-      )
+        "text-black",
+        "text-white",
+        "dark:text-white",
+        "dark:text-gray-300",
+        "text-gray-700",
+      );
 
-      if (link.getAttribute('href')?.includes('#' + current)) {
-        link.classList.add('text-black', 'dark:text-white')
+      if (link.getAttribute("href")?.includes("#" + current)) {
+        link.classList.add("text-black", "dark:text-white");
       } else {
-        link.classList.add('text-gray-700', 'dark:text-gray-300')
+        link.classList.add("text-gray-700", "dark:text-gray-300");
       }
-    })
+    });
   }
 
-  window.addEventListener('scroll', updateActiveLink)
-  updateActiveLink()
+  window.addEventListener("scroll", updateActiveLink);
+  updateActiveLink();
 </script>

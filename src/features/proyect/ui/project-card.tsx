@@ -1,4 +1,4 @@
-import { IconBrandGithub, IconExternalLink } from "@tabler/icons-react"
+import { IconBrandGithub, IconExternalLink } from "@tabler/icons-preact"
 import type { Project } from "~/features/proyect/model/types"
 
 interface ProjectCardProps {
