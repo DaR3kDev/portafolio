@@ -44,13 +44,45 @@ jobs:
         with:
           bun-version-file: .bun-version
 
+      # Falla con un mensaje claro si falta un secreto o tiene un formato que Vercel no acepta.
+      # No imprime los valores: solo revisa que existan y cómo empiezan.
+      - name: Check Vercel secrets
+        run: |
+          ok=true
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Falta el secreto VERCEL_TOKEN (créalo en vercel.com/account/tokens)."; ok=false
+          fi
+          if [ -z "$VERCEL_ORG_ID" ]; then
+            echo "::error::Falta el secreto VERCEL_ORG_ID."; ok=false
+          fi
+          case "$VERCEL_PROJECT_ID" in
+            "") echo "::error::Falta el secreto VERCEL_PROJECT_ID."; ok=false ;;
+            prj_*) ;;
+            *) echo "::error::VERCEL_PROJECT_ID debe empezar por prj_. Parece el nombre del proyecto en vez de su ID (Vercel > proyecto > Settings > General > Project ID)."; ok=false ;;
+          esac
+          [ "$ok" = true ]
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      # Descarga la configuración del proyecto con los secretos.
+      # Si falla aquí, el token no tiene acceso al proyecto o VERCEL_ORG_ID no es el dueño del proyecto.
+      - name: Pull Vercel project settings
+        run: bunx vercel@69 pull --yes --environment="$VERCEL_ENV" --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_ENV: ${{ env.IS_PRODUCTION == 'true' && 'production' || 'preview' }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
       - name: Deploy
         id: deploy
         run: |
           if [ "$IS_PRODUCTION" = "true" ]; then
-            url=$(bunx vercel@latest deploy --prod --yes --token="$VERCEL_TOKEN")
+            url=$(bunx vercel@69 deploy --prod --yes --token="$VERCEL_TOKEN")
           else
-            url=$(bunx vercel@latest deploy --yes --token="$VERCEL_TOKEN")
+            url=$(bunx vercel@69 deploy --yes --token="$VERCEL_TOKEN")
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
         env:
